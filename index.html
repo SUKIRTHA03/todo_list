@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Planner - To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>📋 Daily Planner</h1>
+        <div class="current-date" id="currentDate"></div>
+    </div>
+
+    <div class="input-section">
+        <div class="input-group">
+            <div class="input-field full-width">
+                <label for="taskTitle">Task Title *</label>
+                <input type="text" id="taskTitle" placeholder="Enter your task...">
+            </div>
+
+            <div class="input-field">
+                <label for="taskDate">Date</label>
+                <input type="date" id="taskDate">
+            </div>
+
+            <div class="input-field">
+                <label for="taskPriority">Priority</label>
+                <select id="taskPriority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="btn-add" onclick="addTask()">+ Add Task</button>
+    </div>
+
+    <div class="filter-section">
+        <button class="filter-btn active" onclick="filterTasks('all', event)">All</button>
+        <button class="filter-btn" onclick="filterTasks('today', event)">Today</button>
+        <button class="filter-btn" onclick="filterTasks('pending', event)">Pending</button>
+        <button class="filter-btn" onclick="filterTasks('completed', event)">Completed</button>
+    </div>
+
+    <div class="tasks-section" id="tasksList"></div>
+
+    <div class="stats">
+        <div class="stat-item">
+            <div class="stat-number" id="totalTasks">0</div>
+            <div class="stat-label">Total Tasks</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" id="pendingTasks">0</div>
+            <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" id="completedTasks">0</div>
+            <div class="stat-label">Completed</div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
